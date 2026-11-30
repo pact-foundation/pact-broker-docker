@@ -1,3 +1,19 @@
+## [3.3.0] _2026-11-30_
+
+### 🐛 Bug Fixes
+
+-   _(security)_ Rebuild for patched operating system packages
+
+### 📦 Dependencies
+
+-   _(deps)_ Update the pact_broker gem to [2.125.0](https://github.com/pact-foundation/pact_broker/releases/tag/v2.125.0) ([#483](https://github.com/pact-foundation/pact-broker-docker/issues/483))
+-   _(deps)_ Update dependency puma to v7.2.4 ([#484](https://github.com/pact-foundation/pact-broker-docker/issues/484))
+-   _(deps)_ Update postgres docker tag to v19 ([#476](https://github.com/pact-foundation/pact-broker-docker/issues/476))
+-   _(deps)_ Update postgres:17 docker digest to b60e900 ([#472](https://github.com/pact-foundation/pact-broker-docker/issues/472))
+-   _(deps)_ Update ruby:3.4.13-slim docker digest to 2139ce9 ([#479](https://github.com/pact-foundation/pact-broker-docker/issues/479))
+-   _(deps)_ Update ruby:3.4.13-alpine3.24 docker digest to 6da3ea1 ([#486](https://github.com/pact-foundation/pact-broker-docker/issues/486))
+-   _(deps)_ Update ruby:3.4.13-slim docker digest to d1495ff ([#485](https://github.com/pact-foundation/pact-broker-docker/issues/485))
+
 ## [3.2.0] _2026-11-19_
 
 ### 📦 Dependencies

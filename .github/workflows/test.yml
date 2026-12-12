@@ -95,7 +95,7 @@ jobs:
           . ./script/release-workflow/set-env-vars.sh
           ./script/test-scan-tiers.sh "${DOCKER_IMAGE_ORG_AND_NAME}:latest-${ARCH}${TAG_SUFFIX}"
 
-      - uses: KengoTODA/actions-setup-docker-compose@b09fb2b902df45b91982bc46858188f2a714ee5f  # v1.2.11
+      - uses: KengoTODA/actions-setup-docker-compose@e6598093cda6a2d7bf0e8a4b5a614d0fc64282a0  # v1.2.12
         if: ${{ env.ACT }}
         name: Install `docker-compose` for use with https://github.com/nektos/act
         with:

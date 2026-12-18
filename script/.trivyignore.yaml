@@ -15,3 +15,49 @@ vulnerabilities:
       and Dockerfile:187 asserts that version at build time. Clears once the
       base image ships Ruby with a default resolv >= 0.7.2.
     expired_at: 2027-03-07
+
+  # --- Alpine v3.24 aarch64 mirror stall -------------------------------------
+  # Alpine's aarch64 builders stopped publishing to v3.24/main after
+  # 2026-12-15, so linux/arm64 images still get the earlier busybox and sqlite
+  # revisions. linux/amd64 has the fixed packages and is not covered by these
+  # entries: each one is scoped by purl to the aarch64 package revision.
+  # Tracking:
+  #   https://gitlab.alpinelinux.org/alpine/infra/infra/-/work_items/10893
+  #   https://gitlab.alpinelinux.org/alpine/aports/-/work_items/18647
+  # Remove these once `apk upgrade` on aarch64 pulls busybox >= 1.37.0-r35 and
+  # sqlite-libs >= 3.54.1-r1.
+  - id: CVE-2026-124747
+    statement: >-
+      Fixed in busybox 1.37.0-r35, which Alpine has published for x86_64 but not
+      for aarch64 because of a stalled builder
+      (https://gitlab.alpinelinux.org/alpine/infra/infra/-/work_items/10893,
+      https://gitlab.alpinelinux.org/alpine/aports/-/work_items/18647).
+      Ignored for the aarch64 r32 packages only.
+    purls:
+      - pkg:apk/alpine/busybox@1.37.0-r32?arch=aarch64
+      - pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=aarch64
+      - pkg:apk/alpine/ssl_client@1.37.0-r32?arch=aarch64
+    expired_at: 2027-01-01
+  - id: CVE-2026-38754
+    statement: >-
+      Fixed in busybox 1.37.0-r33, which Alpine has published for x86_64 but not
+      for aarch64 because of a stalled builder
+      (https://gitlab.alpinelinux.org/alpine/infra/infra/-/work_items/10893,
+      https://gitlab.alpinelinux.org/alpine/aports/-/work_items/18647).
+      Ignored for the aarch64 r32 packages only.
+    purls:
+      - pkg:apk/alpine/busybox@1.37.0-r32?arch=aarch64
+      - pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=aarch64
+      - pkg:apk/alpine/ssl_client@1.37.0-r32?arch=aarch64
+    expired_at: 2027-01-01
+  - id: CVE-2026-119586
+    statement: >-
+      Fixed in sqlite 3.54.1-r1, which Alpine has published for x86_64 but not
+      for aarch64 because of a stalled builder
+      (https://gitlab.alpinelinux.org/alpine/infra/infra/-/work_items/10893,
+      https://gitlab.alpinelinux.org/alpine/aports/-/work_items/18647). The
+      advisory is in the sqlite3 CLI's .recover command, which sqlite-libs does
+      not ship. Ignored for the aarch64 r0 package only.
+    purls:
+      - pkg:apk/alpine/sqlite-libs@3.54.1-r0?arch=aarch64
+    expired_at: 2027-01-01

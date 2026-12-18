@@ -1,3 +1,9 @@
+## [3.3.1] _2026-12-18_
+
+### 🛠️ Miscellaneous Tasks
+
+-   _(security)_ Ignore arm64-only Alpine CVEs pending mirror fix
+
 ## [3.3.0] _2026-12-18_
 
 ### 🐛 Bug Fixes

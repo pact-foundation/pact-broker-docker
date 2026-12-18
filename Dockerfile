@@ -109,7 +109,6 @@ FROM runtime-${DISTRO} AS runtime
 ARG TARGETARCH
 ARG VERSION=dev
 
-# Scarf analytics - version/platform reported by the entrypoint on startup
 ENV HOME=/pact_broker \
     BUNDLE_APP_CONFIG=/pact_broker/.bundle \
     PACT_BROKER_DOCKER_VERSION=${VERSION} \

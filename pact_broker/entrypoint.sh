@@ -1,13 +1,5 @@
 #!/bin/sh
 
-# Send a lightweight, anonymous analytics ping (version + platform) to help us
-# understand adoption of this image. Opt out with PACT_DO_NOT_TRACK or
-# SCARF_NO_ANALYTICS. See https://docs.pact.io/telemetry for details.
-if [ -z "${PACT_DO_NOT_TRACK:-}" ] && [ -z "${SCARF_NO_ANALYTICS:-}" ] &&
-  [ -n "${PACT_BROKER_DOCKER_VERSION:-}" ] && [ -n "${PACT_BROKER_DOCKER_PLATFORM:-}" ]; then
-  wget -q -T 2 -t 1 -O /dev/null "https://d.pactflow.io/pact-broker-docker/${PACT_BROKER_DOCKER_VERSION}/${PACT_BROKER_DOCKER_PLATFORM}" >/dev/null 2>&1 &
-fi
-
 # PID 1 is this shell, so signals must be forwarded by hand or `docker stop`
 # never reaches Puma and every shutdown ends in SIGKILL. Installed before either
 # child starts, so a signal arriving during startup is forwarded rather than

@@ -1,3 +1,11 @@
+## [3.4.0] _2026-12-20_
+
+### 📦 Dependencies
+
+-   _(deps)_ Update postgres:17 docker digest to 2c8b5bd ([#496](https://github.com/pact-foundation/pact-broker-docker/issues/496))
+-   _(deps)_ Update postgres:19 docker digest to ffa9a69 ([#497](https://github.com/pact-foundation/pact-broker-docker/issues/497))
+-   _(deps)_ Update ruby:3.4.13-slim docker digest to 1a73263 ([#503](https://github.com/pact-foundation/pact-broker-docker/issues/503))
+
 ## [3.3.1] _2026-12-18_
 
 ### 🛠️ Miscellaneous Tasks

@@ -16,7 +16,7 @@ services:
       POSTGRES_DB: postgres
 
   pact-broker:
-    image: pactfoundation/pact-broker:3.3.1-pactbroker2.125.0
+    image: pactfoundation/pact-broker:3.3.1-pactbroker2.125.0@sha256:ed3a285d1e54559d5883cec9300f9e7b710cd695827c7de6afbaea040887ce5b
     ports:
       - 9393:9393
     depends_on:

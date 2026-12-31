@@ -163,7 +163,7 @@ GEM
       rack-protection (= 4.2.2)
       rack-session (>= 2.0.0, < 3)
       tilt (~> 2.0)
-    sqlite3 (2.10.2)
+    sqlite3 (2.12.0)
       mini_portile2 (~> 2.8.0)
     stringio (3.2.0)
     sucker_punch (3.3.0)
